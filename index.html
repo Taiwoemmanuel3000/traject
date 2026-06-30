@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TRAJECT — Ballistics Range</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="styles.css">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+
+</head>
+<body>
+
+<header>
+  <div class="logo">Traject<span>FIELD NOTEBOOK · BALLISTIC TRIALS</span></div>
+  <div class="session-id" id="sessionId">PAGE 01 / 06 &nbsp;·&nbsp; TRIAL 01</div>
+</header>
+
+<main>
+  <div class="stage-wrap" data-tag="RANGE SKETCH" id="stageWrap">
+    <canvas id="game" width="960" height="460"></canvas>
+    <div class="overlay" id="winOverlay">
+      <h2>Target Struck</h2>
+      <p id="winMsg">Solution accepted. Turning to the next page.</p>
+      <button id="nextBtn">NEXT PAGE →</button>
+    </div>
+    <div class="overlay" id="failOverlay">
+      <h2 class="fail">Out of Charges</h2>
+      <p id="failMsg">No charges remaining. Recalibrate and try again.</p>
+      <button id="retryBtn">RETRY PAGE</button>
+    </div>
+    <div class="overlay" id="doneOverlay">
+      <h2>Notebook Complete</h2>
+      <p>All ranges logged. Total shots fired: <span id="totalShots">0</span>.</p>
+      <button id="restartAllBtn">START OVER</button>
+    </div>
+  </div>
+
+  <div class="hud-row">
+    <div class="stat">CHARGES LEFT<b id="shotsStat">5</b></div>
+    <div class="stat">WIND<b id="windStat">0.0 m/s</b></div>
+    <div class="stat warn">GRAVITY<b id="gravStat">9.8 m/s²</b></div>
+    <div class="stat">DISTANCE TO TGT<b id="distStat">— m</b></div>
+    <div class="stat">SCORE<b id="scoreStat">0</b></div>
+  </div>
+
+  <div class="controls">
+    <div class="ctrl-group">
+      <label>ANGLE <span class="val" id="angleVal">45°</span></label>
+      <input type="range" id="angle" min="5" max="85" value="45" step="1">
+    </div>
+    <div class="ctrl-group">
+      <label>MUZZLE VELOCITY <span class="val" id="velVal">55 m/s</span></label>
+      <input type="range" id="velocity" min="15" max="100" value="55" step="1">
+    </div>
+    <button class="fire-btn" id="fireBtn">FIRE ▸</button>
+  </div>
+
+  <div class="footer-bar">
+
+    <span><strong>Formula: v(t)=v₀cosθ·t,&nbsp; y(t)=v₀sinθ·t − ½gt² &nbsp;+ wind drift</strong> </span>
+    <button id="resetLevelBtn">RESET RANGE</button>
+  </div>
+</main>
+
+<div class="toast" id="toast"></div>
+
+<script src="index.js"></script>
+</body>
+</html>
